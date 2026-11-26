@@ -13,7 +13,7 @@ For the registry release, depend on the published version:
 
 ```toml
 [dependencies]
-teamy-tracing = "=0.3.0"
+teamy-tracing = "=0.3.1"
 ```
 
 To review an unpublished checkout or develop against local changes, use:
@@ -115,25 +115,23 @@ disabled and contains no Serde. The approved owned registry pins are:
 
 | Import name | Registry package | Exact version |
 | --- | --- | --- |
-| `facet` | `teamy-facet` | `0.50.0-rc.10` |
-| `facet-json` | `teamy-facet-json` | `0.50.0-rc.12` |
-| `facet-format` | `teamy-facet-format` | `0.50.0-rc.11` |
-| `facet-value` (tests) | `teamy-facet-value` | `0.50.0-rc.11` |
+| `facet` | `teamy-facet` | `0.50.0-rc.11` |
+| `facet-json` | `teamy-facet-json` | `0.50.0-rc.13` |
+| `facet-format` | `teamy-facet-format` | `0.50.0-rc.12` |
+| `facet-value` (tests) | `teamy-facet-value` | `0.50.0-rc.12` |
 
-These packages share one Core/Reflect identity at rc.8 and the unchanged derive macros at rc.9; matching crate
-names or version numbers from upstream or Git do not imply the same Rust type
-identity. `DiagnosticSnapshot` implements the registry `teamy-facet` trait. A
-consumer serializing it can use:
+These packages share the Teamy Core and Reflect rc.9 identities and use the
+rc.9 derive macros. `DiagnosticSnapshot` implements the registry `teamy-facet`
+trait. To serialize a snapshot, include the matching JSON dependency.
 
 ```toml
-facet-json = { package = "teamy-facet-json", version = "=0.50.0-rc.12", default-features = false }
+facet-json = { package = "teamy-facet-json", version = "=0.50.0-rc.13", default-features = false }
 ```
 
 Then call `facet_json::to_string(&diagnostics.snapshot())`. Consumers deriving their
 own compatible types also need `facet = { package = "teamy-facet", version =
-"=0.50.0-rc.10" }`. The earlier Git identity is not interchangeable. Both lockfiles
-record registry checksums; release preparation requalifies this dependency change
-rather than assuming the old Git measurements still apply.
+"=0.50.0-rc.11" }`. The library, comparison and viewer lockfiles record
+registry checksums for the packages used in the release checks.
 
 The dependency family adds type-owned borrowed UTF-8 path proxies. The proxy
 holder and map-key representation can still allocate. Custom low-level proxy

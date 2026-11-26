@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 — 2026-11-26
+
+- Align the library, comparison and viewer with the Facet family that supports Jiff 1.
+
 ## 0.3.0 — 2026-11-17
 
 - Preserve LiLiQ-R-1.1 licensing and provenance for extracted CT capture/report/viewer source, include both original license texts, and declare cumulative MPL-2.0 AND MIT AND LiLiQ-R-1.1 package licensing.
